@@ -13,6 +13,7 @@ export interface ApplyResult {
 }
 
 interface Manifest {
+  issueSource?: string
   noise: { id: string; title: string }[]
   pending: { id: string; title: string }[]
 }
@@ -58,7 +59,7 @@ export function apply(reportsDir: string, workDir: string): ApplyResult {
     if (ticket.triage) outcomes.push({ ticket, result: ticket.triage })
   }
 
-  const summary = renderSummary(outcomes, { issueSource: 'previously loaded' })
+  const summary = renderSummary(outcomes, { issueSource: manifest.issueSource ?? 'fixture' })
   console.log(summary)
   writeFileSync(join(dirname(reportsDir), 'triage-summary.md'), summary)
 

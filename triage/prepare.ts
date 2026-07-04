@@ -16,7 +16,7 @@ const NOISE: TriageResult = {
   verdict: 'noise', label: 'noise', confidence: 'high', duplicateOf: null, diagnosis: null,
 }
 
-export function prepare(reportsDir: string, workDir: string, corpus: Corpus): PrepareResult {
+export function prepare(reportsDir: string, workDir: string, corpus: Corpus, issueSource = 'fixture'): PrepareResult {
   mkdirSync(workDir, { recursive: true })
   const open = loadTickets(reportsDir).filter((t) => t.status === 'open')
 
@@ -42,6 +42,7 @@ export function prepare(reportsDir: string, workDir: string, corpus: Corpus): Pr
   }
 
   const manifest = {
+    issueSource,
     noise: noise.map((o) => ({ id: o.ticket.id, title: o.ticket.title })),
     pending: prompts.map((id) => ({ id, title: open.find((t) => t.id === id)!.title })),
   }
@@ -57,7 +58,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   ;(async () => {
     const { issues, source: issueSource } = await loadIssues(process.env, join(root, 'seed/fixtures/issues.json'))
     const corpus: Corpus = { tickets: loadTickets(reportsDir), issues, source: loadSource(root) }
-    const result = prepare(reportsDir, workDir, corpus)
+    const result = prepare(reportsDir, workDir, corpus, issueSource)
     console.log(`Marked ${result.noise.length} noise report(s), wrote ${result.prompts.length} prompt file(s) into triage-work/ (dedupe against ${issues.length} ${issueSource} issue(s)).`)
     if (result.prompts.length > 0) {
       console.log('Answer each prompt file, writing the verdict JSON alongside it, then run `npm run triage:apply`.')
