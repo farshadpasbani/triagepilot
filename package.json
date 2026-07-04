@@ -5,6 +5,9 @@
   "type": "module",
   "license": "MIT",
   "author": "Farshad Pasbani",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "dev": "concurrently -n web,api -c blue,green \"vite\" \"tsx server/index.ts\"",
     "seed": "tsx scripts/seed.ts",

@@ -1,4 +1,4 @@
-import { mkdtempSync, readFileSync, readdirSync, writeFileSync, existsSync } from 'node:fs'
+import { mkdtempSync, readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
@@ -68,6 +68,19 @@ describe('apply', () => {
     expect(result.invalid).toHaveLength(1)
     expect(parseTicket(readFileSync(join(reports, 'rpt-real.md'), 'utf8')).status).toBe('open')
     expect(existsSync(join(work, 'manifest.json'))).toBe(true) // kept for retry
+  })
+
+  it('rejects a diagnosed verdict with a null diagnosis and leaves the ticket untouched', () => {
+    const { reports, work } = setup([
+      mk('rpt-real', 'Wrong task deleted', 'Filtered to Active, deleted top task, wrong one vanished.'),
+    ])
+    prepare(reports, work, corpus)
+    writeFileSync(join(work, 'rpt-real.verdict.json'), JSON.stringify({
+      verdict: 'diagnosed', duplicate_of: null, label: 'x', confidence: 'high', diagnosis: null,
+    }))
+    const result = apply(reports, work)
+    expect(result.invalid).toHaveLength(1)
+    expect(parseTicket(readFileSync(join(reports, 'rpt-real.md'), 'utf8')).status).toBe('open')
   })
 
   it('reports missing verdicts without failing the run', () => {

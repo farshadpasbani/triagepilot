@@ -1,7 +1,7 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { parseTicket, serializeTicket, type Ticket, type TriageResult } from '../shared/ticket.js'
-import { loadTickets, type Issue } from './corpus.js'
+import { loadTickets } from './corpus.js'
 import { isNoise } from './noise.js'
 import { buildPrompt, type Corpus } from './prompt.js'
 

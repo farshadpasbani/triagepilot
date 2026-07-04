@@ -13,9 +13,12 @@ export function ReportWidget({ getState }: { getState: () => unknown }) {
 
   async function onFile(file: File | undefined) {
     if (!file) return setScreenshot(undefined)
-    const buf = await file.arrayBuffer()
-    const data = btoa(String.fromCharCode(...new Uint8Array(buf)))
-    setScreenshot({ filename: file.name, data })
+    const bytes = new Uint8Array(await file.arrayBuffer())
+    let binary = ''
+    for (let i = 0; i < bytes.length; i += 0x8000) {
+      binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000))
+    }
+    setScreenshot({ filename: file.name, data: btoa(binary) })
   }
 
   async function submit() {
