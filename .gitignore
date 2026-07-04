@@ -1,5 +1,5 @@
 node_modules/
 dist/
-reports/
+/reports/
 triage-summary.md
 .env

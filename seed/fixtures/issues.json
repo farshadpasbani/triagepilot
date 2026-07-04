@@ -1,0 +1,23 @@
+[
+  {
+    "number": 8,
+    "title": "Add due dates to tasks",
+    "body": "It would help to set a due date per task and sort by it.",
+    "state": "open",
+    "html_url": "https://github.com/farshadpasbani/triagepilot/issues/8"
+  },
+  {
+    "number": 12,
+    "title": "Tasks disappear after refresh in Safari private browsing",
+    "body": "localStorage is unavailable/ephemeral in Safari private windows, so the task list does not persist across sessions. Closed as a documented limitation: the demo stores data in localStorage only.",
+    "state": "closed",
+    "html_url": "https://github.com/farshadpasbani/triagepilot/issues/12"
+  },
+  {
+    "number": 15,
+    "title": "Keyboard shortcut to focus the add-task input",
+    "body": "Pressing / should focus the input like on other apps.",
+    "state": "open",
+    "html_url": "https://github.com/farshadpasbani/triagepilot/issues/15"
+  }
+]
