@@ -30,7 +30,7 @@ export async function runTriage(opts: {
   return outcomes
 }
 
-function writeBack(ticket: Ticket, result: TriageResult, reportsDir: string): void {
+export function writeBack(ticket: Ticket, result: TriageResult, reportsDir: string): void {
   const file = join(reportsDir, `${ticket.id}.md`)
   const current = parseTicket(readFileSync(file, 'utf8'))
   const updated: Ticket = { ...current, status: 'triaged', triage: result }

@@ -9,6 +9,8 @@
     "dev": "concurrently -n web,api -c blue,green \"vite\" \"tsx server/index.ts\"",
     "seed": "tsx scripts/seed.ts",
     "triage": "tsx triage/index.ts",
+    "triage:prepare": "tsx triage/prepare.ts",
+    "triage:apply": "tsx triage/apply.ts",
     "test": "vitest run",
     "build": "vite build"
   },
